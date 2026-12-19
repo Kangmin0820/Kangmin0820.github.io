@@ -1,0 +1,213 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Chapter 1: Why Algebraic Invariants? &middot; Algebraic Topology from Problems</title>
+  <meta name="description" content="Chapter 1: How the problem of distinguishing spaces forces us to invent homotopy and the fundamental group.">
+  <link rel="stylesheet" href="/book.css">
+  
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W9W14ZL2HW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
+    gtag('js', new Date());
+    gtag('config', 'G-W9W14ZL2HW');
+  }
+</script>
+<script defer src="/analytics.js"></script>
+
+
+  <script>
+  window.MathJax = {
+    loader: { load: ['[tex]/ams', 'ui/lazy'] },
+    options: { lazyMargin: '300px' },
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      packages: { '[+]': ['ams'] },
+      macros: {
+        id: '\\operatorname{id}',
+        im: '\\operatorname{im}',
+        coker: '\\operatorname{coker}',
+        Hom: '\\operatorname{Hom}',
+        Mor: '\\operatorname{Mor}',
+        Aut: '\\operatorname{Aut}',
+        Ext: '\\operatorname{Ext}',
+        Tor: '\\operatorname{Tor}',
+        Z: '\\mathbb{Z}',
+        Q: '\\mathbb{Q}',
+        R: '\\mathbb{R}',
+        C: '\\mathbb{C}',
+        RP: '\\mathbb{RP}',
+        CP: '\\mathbb{CP}'
+      }
+    },
+    chtml: { matchFontHeight: false },
+    startup: {
+      ready() {
+        const enhanceDisplayMath = (root) => {
+          const nodes = root.matches?.('mjx-container[display="true"]')
+            ? [root]
+            : root.querySelectorAll?.('mjx-container[display="true"]') || [];
+          nodes.forEach((node) => {
+            node.classList.add('math-overflow');
+            if (node.tabIndex < 0) node.tabIndex = 0;
+          });
+        };
+        MathJax.startup.defaultReady();
+        MathJax.startup.promise.then(() => {
+          enhanceDisplayMath(document);
+          new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+              mutation.addedNodes.forEach((node) => {
+                if (node.nodeType === Node.ELEMENT_NODE) enhanceDisplayMath(node);
+              });
+            });
+          }).observe(document.body, { childList: true, subtree: true });
+        });
+      }
+    }
+  };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="mobile-header">
+    <a href="/algtop/">Algebraic Topology from Problems</a>
+    <details class="mobile-nav">
+      <summary>Contents</summary>
+      <div class="mobile-nav__panel">
+        <nav class="book-nav" aria-label="Book contents">
+  <a class="book-nav__back" href="/notes">&larr; Notes</a>
+  <a class="book-nav__title" href="/algtop/">Algebraic Topology from Problems</a>
+
+  
+  <ul class="book-nav__front">
+    
+    <li><a href="/algtop/preface/">Preface</a></li>
+    
+  </ul>
+  
+
+  
+    
+    
+    <details class="book-nav__chapter" open>
+      <summary>
+        <span class="chapter-number">1</span> Why Algebraic Invariants?
+      </summary>
+      <ul>
+        <li class="book-nav__overview">
+          <a href="/algtop/ch1-homotopy/" aria-current="page">Chapter overview</a>
+        </li>
+        
+        <li>
+          <a href="/algtop/ch1-homotopy/distinguishing-spaces/">
+            <span class="section-number">1.1</span> The Problem of Distinguishing Spaces
+          </a>
+        </li>
+        
+      </ul>
+    </details>
+  
+</nav>
+
+      </div>
+    </details>
+  </header>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <nav class="book-nav" aria-label="Book contents">
+  <a class="book-nav__back" href="/notes">&larr; Notes</a>
+  <a class="book-nav__title" href="/algtop/">Algebraic Topology from Problems</a>
+
+  
+  <ul class="book-nav__front">
+    
+    <li><a href="/algtop/preface/">Preface</a></li>
+    
+  </ul>
+  
+
+  
+    
+    
+    <details class="book-nav__chapter" open>
+      <summary>
+        <span class="chapter-number">1</span> Why Algebraic Invariants?
+      </summary>
+      <ul>
+        <li class="book-nav__overview">
+          <a href="/algtop/ch1-homotopy/" aria-current="page">Chapter overview</a>
+        </li>
+        
+        <li>
+          <a href="/algtop/ch1-homotopy/distinguishing-spaces/">
+            <span class="section-number">1.1</span> The Problem of Distinguishing Spaces
+          </a>
+        </li>
+        
+      </ul>
+    </details>
+  
+</nav>
+
+    </aside>
+
+    <main id="main-content" class="main-content">
+      
+<article class="prose">
+  <header class="page-header">
+    
+    <p class="eyebrow">Chapter 1</p>
+    
+    <h1>Why Algebraic Invariants?</h1>
+  </header>
+
+  <p>How can we prove that two topological spaces are <em>not</em> homeomorphic? Constructing a homeomorphism only requires exhibiting one map, whereas proving no homeomorphism exists requires ruling out infinitely many continuous bijections at once.</p>
+
+
+  
+  <section class="chapter-sections">
+    <h2>Sections</h2>
+    <ol>
+      
+      <li>
+        <span>&sect;1.1</span>
+        <a href="/algtop/ch1-homotopy/distinguishing-spaces/">The Problem of Distinguishing Spaces</a>
+      </li>
+      
+    </ol>
+  </section>
+  
+</article>
+
+<nav class="page-navigation" aria-label="Page navigation">
+  <div>
+    <a href="/algtop/">Contents<span>Algebraic Topology from Problems</span></a>
+  </div>
+  
+  <div class="page-navigation__next">
+    <a href="/algtop/ch1-homotopy/distinguishing-spaces/">Next<span>&sect;1.1 The Problem of Distinguishing Spaces</span></a>
+  </div>
+  
+</nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; Kangmin Choi</span>
+    <a href="/notes">Back to Notes</a>
+    <a href="">Homepage</a>
+  </footer>
+</body>
+</html>

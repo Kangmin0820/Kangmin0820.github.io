@@ -1,0 +1,252 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>&sect;1.1 The Problem of Distinguishing Spaces &middot; Algebraic Topology from Problems</title>
+  <meta name="description" content="">
+  <link rel="stylesheet" href="/book.css">
+  
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W9W14ZL2HW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (location.hostname !== '127.0.0.1' && location.hostname !== 'localhost') {
+    gtag('js', new Date());
+    gtag('config', 'G-W9W14ZL2HW');
+  }
+</script>
+<script defer src="/analytics.js"></script>
+
+
+  <script>
+  window.MathJax = {
+    loader: { load: ['[tex]/ams', 'ui/lazy'] },
+    options: { lazyMargin: '300px' },
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      packages: { '[+]': ['ams'] },
+      macros: {
+        id: '\\operatorname{id}',
+        im: '\\operatorname{im}',
+        coker: '\\operatorname{coker}',
+        Hom: '\\operatorname{Hom}',
+        Mor: '\\operatorname{Mor}',
+        Aut: '\\operatorname{Aut}',
+        Ext: '\\operatorname{Ext}',
+        Tor: '\\operatorname{Tor}',
+        Z: '\\mathbb{Z}',
+        Q: '\\mathbb{Q}',
+        R: '\\mathbb{R}',
+        C: '\\mathbb{C}',
+        RP: '\\mathbb{RP}',
+        CP: '\\mathbb{CP}'
+      }
+    },
+    chtml: { matchFontHeight: false },
+    startup: {
+      ready() {
+        const enhanceDisplayMath = (root) => {
+          const nodes = root.matches?.('mjx-container[display="true"]')
+            ? [root]
+            : root.querySelectorAll?.('mjx-container[display="true"]') || [];
+          nodes.forEach((node) => {
+            node.classList.add('math-overflow');
+            if (node.tabIndex < 0) node.tabIndex = 0;
+          });
+        };
+        MathJax.startup.defaultReady();
+        MathJax.startup.promise.then(() => {
+          enhanceDisplayMath(document);
+          new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+              mutation.addedNodes.forEach((node) => {
+                if (node.nodeType === Node.ELEMENT_NODE) enhanceDisplayMath(node);
+              });
+            });
+          }).observe(document.body, { childList: true, subtree: true });
+        });
+      }
+    }
+  };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="mobile-header">
+    <a href="/algtop/">Algebraic Topology from Problems</a>
+    <details class="mobile-nav">
+      <summary>Contents</summary>
+      <div class="mobile-nav__panel">
+        <nav class="book-nav" aria-label="Book contents">
+  <a class="book-nav__back" href="/notes">&larr; Notes</a>
+  <a class="book-nav__title" href="/algtop/">Algebraic Topology from Problems</a>
+
+  
+  <ul class="book-nav__front">
+    
+    <li><a href="/algtop/preface/">Preface</a></li>
+    
+  </ul>
+  
+
+  
+    
+    
+    <details class="book-nav__chapter" open>
+      <summary>
+        <span class="chapter-number">1</span> Why Algebraic Invariants?
+      </summary>
+      <ul>
+        <li class="book-nav__overview">
+          <a href="/algtop/ch1-homotopy/">Chapter overview</a>
+        </li>
+        
+        <li>
+          <a href="/algtop/ch1-homotopy/distinguishing-spaces/" aria-current="page">
+            <span class="section-number">1.1</span> The Problem of Distinguishing Spaces
+          </a>
+        </li>
+        
+      </ul>
+    </details>
+  
+</nav>
+
+      </div>
+    </details>
+  </header>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      <nav class="book-nav" aria-label="Book contents">
+  <a class="book-nav__back" href="/notes">&larr; Notes</a>
+  <a class="book-nav__title" href="/algtop/">Algebraic Topology from Problems</a>
+
+  
+  <ul class="book-nav__front">
+    
+    <li><a href="/algtop/preface/">Preface</a></li>
+    
+  </ul>
+  
+
+  
+    
+    
+    <details class="book-nav__chapter" open>
+      <summary>
+        <span class="chapter-number">1</span> Why Algebraic Invariants?
+      </summary>
+      <ul>
+        <li class="book-nav__overview">
+          <a href="/algtop/ch1-homotopy/">Chapter overview</a>
+        </li>
+        
+        <li>
+          <a href="/algtop/ch1-homotopy/distinguishing-spaces/" aria-current="page">
+            <span class="section-number">1.1</span> The Problem of Distinguishing Spaces
+          </a>
+        </li>
+        
+      </ul>
+    </details>
+  
+</nav>
+
+    </aside>
+
+    <main id="main-content" class="main-content">
+      
+<article class="prose">
+  <header class="page-header">
+    
+    <p class="eyebrow">Section 1.1</p>
+    
+    <h1>The Problem of Distinguishing Spaces</h1>
+  </header>
+
+  <div class="statement statement--problem">
+  <div class="statement__header">
+    <span class="statement__kind">Problem</span>
+    <span class="statement__title">(Telling two spaces apart)</span>
+  </div>
+  <div class="statement__body">
+<p>How can we rigorously prove that the circle $S^1$ and the closed disk $D^2$ are not homeomorphic, or that $\R^2$ is not homeomorphic to $\R^3$?</p>
+  </div>
+  <aside class="statement__slogan">A negative statement requires an invariant.</aside>
+</div>
+<div class="statement statement--attempt">
+  <div class="statement__header">
+    <span class="statement__kind">Naive Attempt</span>
+    <span class="statement__title">(Use point-set topological properties)</span>
+  </div>
+  <div class="statement__body">
+<p>Try to find a familiar point-set property—compactness, connectedness, Hausdorffness, or counting connected components—that holds for one space and fails for the other.</p>
+  </div>
+</div>
+<div class="statement statement--counterexample">
+  <div class="statement__header">
+    <span class="statement__kind">Obstacle / Counterexample</span>
+    <span class="statement__title">(Point-set invariants run out quickly)</span>
+  </div>
+  <div class="statement__body">
+<p>Both $S^1$ and $D^2$ are compact, Hausdorff, and path-connected. Likewise, both $\R^2$ and $\R^3$ are non-compact, Hausdorff, locally compact, and path-connected. Standard point-set invariants cannot tell them apart.</p>
+<p>Even if we try removing a single point—which separates $\R^1$ into two components—removing a point from either $\R^2$ or $\R^3$ leaves a path-connected space.</p>
+  </div>
+</div>
+<div class="statement statement--motivation">
+  <div class="statement__header">
+    <span class="statement__kind">Why This Definition?</span>
+    <span class="statement__title">(Probing holes with loops)</span>
+  </div>
+  <div class="statement__body">
+<p>Notice <em>why</em> $\R^2 \setminus {0}$ feels different from $\R^3 \setminus {0}$: a loop wrapping around the origin in $\R^2 \setminus {0}$ gets snagged on the missing point and cannot be shrunk continuously to a constant loop, whereas in $\R^3 \setminus {0}$ we can lift the loop off the plane and shrink it to a point.</p>
+<p>To turn this geometric intuition into a proof, we need a precise way to say when one continuous map can be “continuously deformed” into another.</p>
+  </div>
+  <aside class="statement__slogan">Replace spaces with algebraic shadows.</aside>
+</div>
+<div class="statement statement--definition">
+  <div class="statement__header">
+    <span class="statement__kind">Definition</span>
+    <span class="statement__number">1.1.1</span>
+    <span class="statement__title">(Homotopy)</span>
+  </div>
+  <div class="statement__body">
+<p>Let $f, g \colon X \to Y$ be continuous maps between topological spaces. A <dfn>homotopy</dfn> from $f$ to $g$ is a continuous map
+$$H \colon X \times [0, 1] \to Y$$
+such that $H(x, 0) = f(x)$ and $H(x, 1) = g(x)$ for all $x \in X$.</p>
+  </div>
+</div>
+<p><em>(Draft placeholder: continue here with basepoints, why concatenating loops needs reparametrization, and how the fundamental group $\pi_1(X, x_0)$ emerges.)</em></p>
+
+</article>
+
+<nav class="page-navigation" aria-label="Page navigation">
+  <div>
+    
+      
+      <a href="/algtop/ch1-homotopy/">Up<span>Why Algebraic Invariants?</span></a>
+    
+  </div>
+  <div class="page-navigation__next">
+    
+  </div>
+</nav>
+
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; Kangmin Choi</span>
+    <a href="/notes">Back to Notes</a>
+    <a href="">Homepage</a>
+  </footer>
+</body>
+</html>
