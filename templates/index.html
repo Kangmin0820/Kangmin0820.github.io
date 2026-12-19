@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}About | {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+
+{% block breadcrumb %}
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    <li><a href="{{ get_url(path='/') }}">Home</a></li>
+    <li aria-current="page">About</li>
+  </ol>
+</nav>
+{% endblock breadcrumb %}
+
+{% block content %}
+<h1>{{ section.title }}</h1>
+<article>
+  {% if config.extra.portrait_image %}
+  <figure class="about-portrait-figure">
+    <img
+      alt="{{ config.extra.portrait_alt | default(value=config.title) }}"
+      class="about-portrait"
+      src="{{ get_url(path=config.extra.portrait_image) }}"
+      width="384"
+      height="384"
+    >
+    {% if config.extra.portrait_caption %}
+    <figcaption>{{ config.extra.portrait_caption }}</figcaption>
+    {% endif %}
+  </figure>
+  {% endif %}
+  {{ section.content | safe }}
+</article>
+{% endblock content %}

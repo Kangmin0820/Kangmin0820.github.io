@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}404 | {{ config.title }}{% endblock title %}
+
+{% block breadcrumb %}
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    <li><a href="{{ get_url(path='/') }}">Home</a></li>
+    <li aria-current="page">404</li>
+  </ol>
+</nav>
+{% endblock breadcrumb %}
+
+{% block content %}
+<h1>Page Not Found</h1>
+<p>The page you are looking for does not exist. <a href="{{ get_url(path='/') }}">Return home</a>.</p>
+{% endblock content %}

@@ -1,0 +1,25 @@
+# Set base_url to your GitHub Pages URL before deploying (e.g., your username.github.io URL)
+base_url = "/"
+title = "Kangmin Choi"
+description = "Personal academic homepage of Kangmin Choi."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+  { name = "tags", feed = false },
+]
+
+[markdown]
+smart_punctuation = true
+
+[extra]
+author = "Kangmin Choi"
+email = "kangmin26@stu.pku.edu.cn"
+portrait_image = "profile.jpg"
+portrait_alt = "Portrait of Kangmin Choi at the Shanghai Bund"
+portrait_caption = "Captured at the Shanghai Bund, a city that holds 16 years of my cherished memories."
+# Google Analytics 4 측정 ID (예: "G-XXXXXXXXXX")를 입력하면 통계 수집이 시작됩니다.
+ga_measurement_id = "G-W9W14ZL2HW"

@@ -1,0 +1,96 @@
+{% set book = get_section(path="algtop/_index.md") %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}{{ book.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ book.description | default(value=config.description) }}{% endblock description %}">
+  <link rel="stylesheet" href="{{ get_url(path='book.css') | safe }}">
+  {% include "analytics.html" %}
+  <script>
+  window.MathJax = {
+    loader: { load: ['[tex]/ams', 'ui/lazy'] },
+    options: { lazyMargin: '300px' },
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      packages: { '[+]': ['ams'] },
+      macros: {
+        id: '\\operatorname{id}',
+        im: '\\operatorname{im}',
+        coker: '\\operatorname{coker}',
+        Hom: '\\operatorname{Hom}',
+        Mor: '\\operatorname{Mor}',
+        Aut: '\\operatorname{Aut}',
+        Ext: '\\operatorname{Ext}',
+        Tor: '\\operatorname{Tor}',
+        Z: '\\mathbb{Z}',
+        Q: '\\mathbb{Q}',
+        R: '\\mathbb{R}',
+        C: '\\mathbb{C}',
+        RP: '\\mathbb{RP}',
+        CP: '\\mathbb{CP}'
+      }
+    },
+    chtml: { matchFontHeight: false },
+    startup: {
+      ready() {
+        const enhanceDisplayMath = (root) => {
+          const nodes = root.matches?.('mjx-container[display="true"]')
+            ? [root]
+            : root.querySelectorAll?.('mjx-container[display="true"]') || [];
+          nodes.forEach((node) => {
+            node.classList.add('math-overflow');
+            if (node.tabIndex < 0) node.tabIndex = 0;
+          });
+        };
+        MathJax.startup.defaultReady();
+        MathJax.startup.promise.then(() => {
+          enhanceDisplayMath(document);
+          new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+              mutation.addedNodes.forEach((node) => {
+                if (node.nodeType === Node.ELEMENT_NODE) enhanceDisplayMath(node);
+              });
+            });
+          }).observe(document.body, { childList: true, subtree: true });
+        });
+      }
+    }
+  };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="mobile-header">
+    <a href="{{ book.permalink | safe }}">{{ book.title }}</a>
+    <details class="mobile-nav">
+      <summary>Contents</summary>
+      <div class="mobile-nav__panel">
+        {% include "book/nav.html" %}
+      </div>
+    </details>
+  </header>
+
+  <div class="book-layout">
+    <aside class="sidebar">
+      {% include "book/nav.html" %}
+    </aside>
+
+    <main id="main-content" class="main-content">
+      {% block content %}{% endblock content %}
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>&copy; {{ config.extra.author | default(value=config.title) }}</span>
+    <a href="{{ get_url(path='notes/') | safe }}">Back to Notes</a>
+    <a href="{{ get_url(path='/') | safe }}">Homepage</a>
+  </footer>
+</body>
+</html>

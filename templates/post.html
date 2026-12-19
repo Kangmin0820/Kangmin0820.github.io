@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+
+{% block breadcrumb %}
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    <li><a href="{{ get_url(path='/') }}">Home</a></li>
+    {% if page.ancestors | length > 1 %}
+      {% set parent = get_section(path=page.ancestors | last) %}
+      <li><a href="{{ parent.permalink | safe }}">{{ parent.title }}</a></li>
+    {% endif %}
+    <li aria-current="page">{{ page.title }}</li>
+  </ol>
+</nav>
+{% endblock breadcrumb %}
+
+{% block content %}
+<h1>{{ page.title }}</h1>
+<div class="post-meta" style="margin-top: -1.25rem; margin-bottom: 1.75rem;">
+  {% if page.date %}
+  <span class="post-meta__item">
+    <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %e, %Y") }}</time>
+  </span>
+  {% endif %}
+  <span class="post-meta__item">{{ page.reading_time }} min read</span>
+</div>
+
+<article>
+  {{ page.content | safe }}
+</article>
+
+{% if page.taxonomies.tags is defined and page.taxonomies.tags | length > 0 %}
+<div class="blogpost-taxonomy">
+  <p class="tag-list">
+    <span class="taxonomy-label">Tags:</span>
+    {% for tag in page.taxonomies.tags %}
+    <a class="taxonomy-card" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+    {% endfor %}
+  </p>
+</div>
+{% endif %}
+{% endblock content %}

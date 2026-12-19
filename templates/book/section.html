@@ -1,0 +1,35 @@
+{% extends "book/base.html" %}
+
+{% block title %}{% if page.extra.number is defined %}&sect;{{ page.extra.number }} {% endif %}{{ page.title }} &middot; {{ book.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=book.description) }}{% endblock description %}
+
+{% block content %}
+<article class="prose">
+  <header class="page-header">
+    {% if page.extra.number is defined %}
+    <p class="eyebrow">Section {{ page.extra.number }}</p>
+    {% elif page.extra.eyebrow is defined %}
+    <p class="eyebrow">{{ page.extra.eyebrow }}</p>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+  </header>
+
+  {{ page.content | safe }}
+</article>
+
+<nav class="page-navigation" aria-label="Page navigation">
+  <div>
+    {% if page.lower %}
+    <a href="{{ page.lower.permalink | safe }}">Previous<span>{% if page.lower.extra.number is defined %}&sect;{{ page.lower.extra.number }} {% endif %}{{ page.lower.title }}</span></a>
+    {% elif page.ancestors | length > 1 %}
+      {% set parent = get_section(path=page.ancestors | last) %}
+      <a href="{{ parent.permalink | safe }}">Up<span>{{ parent.title }}</span></a>
+    {% endif %}
+  </div>
+  <div class="page-navigation__next">
+    {% if page.higher %}
+    <a href="{{ page.higher.permalink | safe }}">Next<span>{% if page.higher.extra.number is defined %}&sect;{{ page.higher.extra.number }} {% endif %}{{ page.higher.title }}</span></a>
+    {% endif %}
+  </div>
+</nav>
+{% endblock content %}

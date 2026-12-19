@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Tags | {{ config.title }}{% endblock title %}
+
+{% block breadcrumb %}
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    <li><a href="{{ get_url(path='/') }}">Home</a></li>
+    <li aria-current="page">Tags</li>
+  </ol>
+</nav>
+{% endblock breadcrumb %}
+
+{% block content %}
+<h1>Tags</h1>
+{% if terms | length == 0 %}
+<p class="empty-state">No tags yet.</p>
+{% else %}
+<div class="taxonomy-groups">
+  {% for term in terms %}
+  <a class="taxonomy-card" href="{{ term.permalink | safe }}">
+    #{{ term.name }} <span class="taxonomy-count">({{ term.pages | length }})</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock content %}

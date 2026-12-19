@@ -1,0 +1,34 @@
+<nav class="book-nav" aria-label="Book contents">
+  <a class="book-nav__back" href="{{ get_url(path='notes/') | safe }}">&larr; Notes</a>
+  <a class="book-nav__title" href="{{ book.permalink | safe }}"{% if current_path is defined and current_path == book.path %} aria-current="page"{% endif %}>{{ book.title }}</a>
+
+  {% if book.pages | length > 0 %}
+  <ul class="book-nav__front">
+    {% for front_page in book.pages %}
+    <li><a href="{{ front_page.permalink | safe }}"{% if current_path is defined and current_path == front_page.path %} aria-current="page"{% endif %}>{{ front_page.title }}</a></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% for sub_path in book.subsections %}
+    {% set chapter = get_section(path=sub_path) %}
+    {% set is_current_chapter = current_path is defined and current_path is starting_with(pat=chapter.path) %}
+    <details class="book-nav__chapter"{% if is_current_chapter %} open{% endif %}>
+      <summary>
+        {% if chapter.extra.number is defined %}<span class="chapter-number">{{ chapter.extra.number }}</span> {% endif %}{{ chapter.title }}
+      </summary>
+      <ul>
+        <li class="book-nav__overview">
+          <a href="{{ chapter.permalink | safe }}"{% if current_path is defined and current_path == chapter.path %} aria-current="page"{% endif %}>Chapter overview</a>
+        </li>
+        {% for sec in chapter.pages %}
+        <li>
+          <a href="{{ sec.permalink | safe }}"{% if current_path is defined and current_path == sec.path %} aria-current="page"{% endif %}>
+            {% if sec.extra.number is defined %}<span class="section-number">{{ sec.extra.number }}</span> {% endif %}{{ sec.title }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</nav>

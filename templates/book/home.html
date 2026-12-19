@@ -1,0 +1,71 @@
+{% extends "book/base.html" %}
+
+{% block title %}{{ section.title }}{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+
+{% block content %}
+<article class="home">
+  <header class="home__masthead">
+    <h1>{{ section.title }}</h1>
+    <p class="home__author">{{ config.extra.author | default(value=config.title) }}</p>
+    <div class="home__metadata">
+      <span>Web edition</span>
+      {% if section.extra.updated is defined %}<span>Updated {{ section.extra.updated }}</span>{% endif %}
+    </div>
+    <div class="home__actions">
+      {% if section.pages | length > 0 %}
+      <a href="{{ section.pages[0].permalink | safe }}">Start reading</a>
+      {% elif section.subsections | length > 0 %}
+        {% set first_ch = get_section(path=section.subsections[0]) %}
+        <a href="{{ first_ch.permalink | safe }}">Start reading</a>
+      {% endif %}
+      {% if section.extra.pdf is defined and section.extra.pdf %}
+      <a href="{{ get_url(path=section.extra.pdf) | safe }}">Download the PDF</a>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if section.content | trim != "" %}
+  <section class="home__section home__about">
+    <h2>About these notes</h2>
+    <div class="prose">
+      {{ section.content | safe }}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="home__section contents">
+    <h2>Contents</h2>
+    <ol class="contents__chapters">
+      {% for front_page in section.pages %}
+      <li class="contents__matter">
+        <div class="contents__chapter">
+          <span class="contents__number" aria-hidden="true"></span>
+          <a href="{{ front_page.permalink | safe }}">{{ front_page.title }}</a>
+        </div>
+      </li>
+      {% endfor %}
+
+      {% for sub_path in section.subsections %}
+        {% set chapter = get_section(path=sub_path) %}
+        <li>
+          <div class="contents__chapter">
+            <span class="contents__number">{% if chapter.extra.number is defined %}{{ chapter.extra.number }}{% endif %}</span>
+            <a href="{{ chapter.permalink | safe }}">{{ chapter.title }}</a>
+          </div>
+          {% if chapter.pages | length > 0 %}
+          <ol>
+            {% for sec in chapter.pages %}
+            <li>
+              <span class="contents__number">{% if sec.extra.number is defined %}{{ sec.extra.number }}{% endif %}</span>
+              <a href="{{ sec.permalink | safe }}">{{ sec.title }}</a>
+            </li>
+            {% endfor %}
+          </ol>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+</article>
+{% endblock content %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ term.name }} | {{ config.title }}{% endblock title %}
+
+{% block breadcrumb %}
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    <li><a href="{{ get_url(path='/') }}">Home</a></li>
+    <li><a href="{{ get_url(path='tags/') }}">Tags</a></li>
+    <li aria-current="page">#{{ term.name }}</li>
+  </ol>
+</nav>
+{% endblock breadcrumb %}
+
+{% block content %}
+<h1>#{{ term.name }}</h1>
+<ul class="taxonomy-pages">
+  {% for page in term.pages %}
+  <li>
+    {% if page.date %}
+    <span class="archive-list__date">{{ page.date | date(format="%Y-%m-%d") }}</span>
+    {% endif %}
+    <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock content %}

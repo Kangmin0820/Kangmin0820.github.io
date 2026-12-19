@@ -1,0 +1,42 @@
+{% extends "book/base.html" %}
+
+{% block title %}{% if section.extra.number is defined %}Chapter {{ section.extra.number }}: {% endif %}{{ section.title }} &middot; {{ book.title }}{% endblock title %}
+{% block description %}{{ section.description | default(value=book.description) }}{% endblock description %}
+
+{% block content %}
+<article class="prose">
+  <header class="page-header">
+    {% if section.extra.number is defined %}
+    <p class="eyebrow">Chapter {{ section.extra.number }}</p>
+    {% endif %}
+    <h1>{{ section.title }}</h1>
+  </header>
+
+  {{ section.content | safe }}
+
+  {% if section.pages | length > 0 %}
+  <section class="chapter-sections">
+    <h2>Sections</h2>
+    <ol>
+      {% for sec in section.pages %}
+      <li>
+        <span>{% if sec.extra.number is defined %}&sect;{{ sec.extra.number }}{% endif %}</span>
+        <a href="{{ sec.permalink | safe }}">{{ sec.title }}</a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+</article>
+
+<nav class="page-navigation" aria-label="Page navigation">
+  <div>
+    <a href="{{ book.permalink | safe }}">Contents<span>{{ book.title }}</span></a>
+  </div>
+  {% if section.pages | length > 0 %}
+  <div class="page-navigation__next">
+    <a href="{{ section.pages[0].permalink | safe }}">Next<span>{% if section.pages[0].extra.number is defined %}&sect;{{ section.pages[0].extra.number }} {% endif %}{{ section.pages[0].title }}</span></a>
+  </div>
+  {% endif %}
+</nav>
+{% endblock content %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+
+{% block breadcrumb %}
+<nav aria-label="Breadcrumb" class="breadcrumb">
+  <ol>
+    <li><a href="{{ get_url(path='/') }}">Home</a></li>
+    <li aria-current="page">{{ section.title }}</li>
+  </ol>
+</nav>
+{% endblock breadcrumb %}
+
+{% block content %}
+<h1>{{ section.title }}</h1>
+
+{% if paginator %}
+  {% set posts = paginator.pages %}
+{% else %}
+  {% set posts = section.pages %}
+{% endif %}
+
+{% if posts | length == 0 %}
+<p class="empty-state">No posts yet.</p>
+{% else %}
+  {% for page in posts %}
+  <article class="post-card">
+    <h2><a href="{{ page.permalink | safe }}">{{ page.title }}</a></h2>
+    {% if page.summary %}
+    <p class="post-summary">{{ page.summary | striptags }}</p>
+    {% elif page.description %}
+    <p class="post-summary">{{ page.description }}</p>
+    {% endif %}
+    <div class="post-meta">
+      {% if page.date %}
+      <span class="post-meta__item">
+        <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%B %e, %Y") }}</time>
+      </span>
+      {% endif %}
+      <span class="post-meta__item">{{ page.reading_time }} min read</span>
+    </div>
+  </article>
+  {% endfor %}
+
+  {% if paginator and paginator.number_pagers > 1 %}
+  <nav aria-label="Pagination" class="pagination">
+    {% if paginator.previous %}
+    <a aria-label="Previous page" href="{{ paginator.previous | safe }}">&larr; Previous</a>
+    {% endif %}
+    <span class="pagination__spacer"></span>
+    <span class="pagination__status">Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
+    <span class="pagination__spacer"></span>
+    {% if paginator.next %}
+    <a aria-label="Next page" href="{{ paginator.next | safe }}">Next &rarr;</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+{% endif %}
+{% endblock content %}
